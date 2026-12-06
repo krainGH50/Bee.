@@ -1,0 +1,54 @@
+// Cores
+$color-bg: black;
+$color-text: white;
+$color-text-muted: rgba(255, 255, 255, 0.65);
+$color-lose: rgba(255, 255, 255, 0.45);
+$color-hover: rgba(255, 255, 255, 0.1);
+
+// Cor de cada competição (fundo dos cartões de jogo)
+$tint-champions: rgba(30, 90, 220, 0.45);
+$tint-laliga: rgba(235, 70, 50, 0.4);
+
+// Vidro (liquid glass) — igual ao mTravel, versão escura
+$glass-bg: rgba(212, 206, 206, 0.1);
+$glass-bg-strong: rgba(244, 244, 244, 0.16);
+
+$border-top: 0.75px solid rgba(255, 255, 255, 0.3);
+$border-bottom: 1px solid rgba(255, 255, 255, 0.2);
+
+$blur: blur(10px) saturate(200%);
+
+$shadow-glass:
+  inset 0 1px 0 rgba(255, 255, 255, 0.25),
+  0 0 0 1px rgba(0, 0, 0, 0.3),
+  0 4px 16px rgba(0, 0, 0, 0.25);
+
+$shadow-glass-large:
+  inset 0 1px 0 rgba(255, 255, 255, 0.25),
+  0 0 0 1px rgba(0, 0, 0, 0.35),
+  0 10px 30px rgba(0, 0, 0, 0.4);
+
+// Tamanhos
+$radius-pill: 500px;
+$radius-card: 35px;
+$radius-game: 28px;
+$padding-button: 10px 20px;
+
+$space-small: 10px;
+$space-medium: 20px;
+$page-width: 1100px;
+
+// Texto
+$font-main: "ABCFavorit-Light", sans-serif;
+$font-medium: "ABCFavorit-Light", sans-serif;
+$font-bold: "ABCFavorit-Light", sans-serif;
+$font-size-xs: 14px;
+$font-size-s: 16px;
+$font-size-m: 24px;
+$letter-spacing: -0.05em;
+
+// Animações (um pouco mais lentas que no mTravel)
+$speed-fast: 0.15s;
+$speed-page: 0.4s;
+$easing: ease-out;
+$scale-hover: 1.03;

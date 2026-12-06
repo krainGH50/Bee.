@@ -1,0 +1,56 @@
+@use "variables" as *;
+@use "glass" as *;
+
+// Botão do menu — usado no navbar e no rodapé
+.nav-item {
+  padding: $padding-button;
+  border-radius: $radius-pill;
+
+  font-size: $font-size-xs;
+  white-space: nowrap;
+  color: $color-text-muted;
+  cursor: pointer;
+
+  transition: $speed-fast $easing;
+
+  &:hover {
+    color: $color-text;
+    background-color: $color-hover;
+    transform: scale($scale-hover);
+  }
+
+  // página atual: vidro
+  &.active {
+    @include liquid-container;
+    color: $color-text;
+  }
+}
+
+// Botão normal (contacte-nos, enviar): vidro, igual ao botão ativo do menu
+.button {
+  @include liquid-container;
+
+  display: flex;
+  justify-content: center;
+  align-items: center;
+
+  padding: $padding-button;
+  border-radius: $radius-pill;
+
+  font-size: $font-size-xs;
+  white-space: nowrap;
+  color: $color-text;
+  cursor: pointer;
+
+  transition: $speed-fast $easing;
+
+  &:hover {
+    background-color: $glass-bg-strong;
+    transform: scale($scale-hover);
+  }
+
+  &:active {
+    transform: scale(0.95);
+    opacity: 75%;
+  }
+}

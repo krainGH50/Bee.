@@ -1,0 +1,12 @@
+@use "variables" as *;
+
+// Vidro: usa-se com  @include liquid-container;
+@mixin liquid-container {
+  background-color: $glass-bg;
+  backdrop-filter: $blur;
+
+  border-top: $border-top;
+  border-bottom: $border-bottom;
+
+  box-shadow: $shadow-glass;
+}

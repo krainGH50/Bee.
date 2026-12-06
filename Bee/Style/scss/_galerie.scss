@@ -1,0 +1,115 @@
+@use "variables" as *;
+@use "glass" as *;
+
+// Título da galeria
+.galeria-titulo {
+  margin-top: $space-medium;
+  text-align: center;
+}
+
+// Grelha de miniaturas
+.galeria {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+  gap: $space-small;
+
+  button {
+    display: block;
+    padding: 0;
+    border: none;
+    background: none;
+    overflow: hidden;
+    border-radius: $radius-game;
+    aspect-ratio: 4 / 3;
+    cursor: pointer;
+
+    img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform $speed-page $easing, filter $speed-page $easing;
+    }
+
+    &:hover img,
+    &:focus-visible img {
+      transform: scale(1.08);
+      filter: brightness(0.85);
+    }
+
+    &:focus-visible {
+      outline: 3px solid $color-text;
+      outline-offset: -3px;
+    }
+  }
+
+  @media (max-width: 600px) {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+// Imagem ampliada
+.lightbox {
+  position: fixed;
+  inset: 0;
+  z-index: 2000; // acima da barra de navegação (1000)
+
+  display: none;
+  align-items: center;
+  justify-content: center;
+  padding: $space-medium;
+  background-color: rgba(0, 0, 0, 0.9);
+
+  &.aberto {
+    display: flex;
+  }
+
+  img {
+    max-width: 92vw;
+    max-height: 88vh;
+    object-fit: contain;
+    border-radius: $radius-game;
+  }
+
+  button {
+    border: none;
+    @include liquid-container;
+    background-color: $glass-bg-strong;
+
+    position: absolute;
+    width: 48px;
+    height: 48px;
+    border-radius: $radius-pill;
+    color: $color-text;
+    font-size: 28px;
+    line-height: 1;
+    cursor: pointer;
+    transition: $speed-fast $easing;
+
+    &:hover {
+      background-color: rgba(255, 255, 255, 0.28);
+    }
+
+    &:active {
+      opacity: 75%;
+    }
+  }
+
+  .fechar {
+    top: $space-medium;
+    right: $space-medium;
+  }
+
+  .anterior,
+  .seguinte {
+    top: 50%;
+    margin-top: -24px;
+  }
+
+  .anterior {
+    left: $space-medium;
+  }
+
+  .seguinte {
+    right: $space-medium;
+  }
+}

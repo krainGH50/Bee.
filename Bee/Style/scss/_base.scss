@@ -1,0 +1,68 @@
+@use "variables" as *;
+
+@font-face {
+  font-family: "ABCFavorit-Light";
+  src: url("../../../materials/fonts/ABCFavoritTrial-Light.otf") format("opentype");
+}
+
+@font-face {
+  font-family: "ABCFavorit-Medium";
+  src: url("../../../materials/fonts/ABCFavoritTrial-Medium.otf") format("opentype");
+}
+
+@font-face {
+  font-family: "ABCFavorit-Bold";
+  src: url("../../../materials/fonts/ABCFavoritTrial-Bold.otf") format("opentype");
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  font-family: $font-main;
+  font-weight: normal;
+}
+
+// Fundo preto com um brilho azul no topo (como o Apple Sports)
+body {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+
+  color: $color-text;
+  line-height: 1.5;
+  background-color: $color-bg;
+  background-image: radial-gradient(
+    ellipse 80% 45% at 50% 0%,
+    rgba(10, 132, 255, 0.35),
+    transparent
+  );
+  background-attachment: fixed;
+  background-repeat: no-repeat;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+img {
+  display: block;
+}
+
+h1 {
+  font-family: $font-bold;
+  font-size: 44px;
+  line-height: 1.1;
+  letter-spacing: $letter-spacing;
+}
+
+h2 {
+  font-family: $font-medium;
+  font-size: $font-size-m;
+  letter-spacing: $letter-spacing;
+}
+
+p {
+  color: $color-text-muted;
+}

@@ -1,0 +1,50 @@
+@use "variables" as *;
+
+// Tabela com borda (cor e tamanho definidos aqui) e cantos redondos
+table {
+  width: 100%;
+  border-collapse: separate;
+  border-spacing: 0;
+  overflow: hidden;
+
+  background-color: $glass-bg;
+  border: 2px solid rgba(255, 255, 255, 0.2);
+  border-radius: $radius-game;
+
+  th,
+  td {
+    padding: 14px 18px;
+    text-align: left;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+  }
+
+  tr:last-child td {
+    border-bottom: none;
+  }
+
+  th {
+    background-color: $glass-bg-strong;
+    font-size: $font-size-xs;
+    color: $color-text-muted;
+  }
+
+  tr:hover td {
+    background-color: $color-hover;
+  }
+
+  img {
+    margin: 0 auto;
+  }
+
+  // ecrã pequeno: células mais pequenas e a tabela pode deslizar de lado
+  @media (max-width: 700px) {
+    display: block;
+    overflow-x: auto;
+
+    th,
+    td {
+      padding: 10px 12px;
+      font-size: 13px;
+    }
+  }
+}

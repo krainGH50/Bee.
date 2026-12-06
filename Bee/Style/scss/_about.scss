@@ -1,0 +1,41 @@
+@use "variables" as *;
+@use "glass" as *;
+
+// Título da secção "Sobre o futebol"
+.about-title {
+  margin-top: $space-medium;
+}
+
+// 2 colunas x 2 linhas, igual à grelha dos jogos
+.about-container {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: $space-small;
+}
+
+.about {
+  @include liquid-container;
+
+  display: flex;
+  flex-direction: column;
+  gap: $space-small;
+
+  padding: 28px 30px;
+  border-radius: $radius-game;
+
+  h3 {
+    font-family: $font-bold;
+    font-size: 20px;
+    letter-spacing: $letter-spacing;
+  }
+
+  p {
+    font-size: $font-size-xs;
+  }
+}
+
+@media (max-width: 800px) {
+  .about-container {
+    grid-template-columns: 1fr;
+  }
+}

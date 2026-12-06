@@ -1,0 +1,218 @@
+@use "variables" as *;
+
+// Menu (modal) das cartas dos artistas: fundo escuro, setas nos cantos e uma carta ao centro
+
+.artista-card {
+  cursor: pointer;
+
+  &:focus-visible {
+    outline: 3px solid white;
+    outline-offset: 3px;
+  }
+
+  img {
+    width: 100%;
+    aspect-ratio: 4 / 3;
+    object-fit: cover;
+    border-radius: 20px;
+  }
+
+  h1 {
+    text-align: center;
+  }
+}
+
+// Impede a página de fazer scroll por trás da carta aberta
+body.modal-aberto {
+  overflow: hidden;
+}
+
+.artista-modal {
+  position: fixed;
+  inset: 0;
+  z-index: 2000;
+  display: none;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  background-color: rgba(0, 0, 0, 0.9);
+
+  &.aberto {
+    display: flex;
+  }
+}
+
+// A carta
+.artista-painel {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  width: 100%;
+  max-width: 520px;
+  max-height: 90vh;
+  padding: 16px 16px 20px;
+  border-radius: 35px;
+  background-color: rgba(212, 206, 206, 0.1);
+  backdrop-filter: blur(10px) saturate(200%);
+  border-top: 0.75px solid rgba(255, 255, 255, 0.3);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.2);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.25), 0 0 0 1px rgba(0, 0, 0, 0.3), 0 4px 16px rgba(0, 0, 0, 0.25);
+}
+
+// A carta aberta usa a cor do cartão em que clicaste (o JS copia a classe: laliga, champions...)
+.artista-painel.champions {
+  background-image: linear-gradient(135deg, $tint-champions, transparent 70%);
+}
+
+.artista-painel.laliga {
+  background-image: linear-gradient(135deg, $tint-laliga, transparent 70%);
+}
+
+.artista-janela {
+  overflow: hidden;
+  border-radius: 20px;
+  min-height: 0;
+}
+
+.slides-track {
+  display: flex;
+  transition: transform 0.35s ease-out;
+}
+
+.slide {
+  flex: 0 0 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  max-height: calc(90vh - 90px);
+  overflow-y: auto;
+
+  h3 {
+    padding: 0 10px;
+    font-size: 24px;
+    letter-spacing: -0.05em;
+  }
+  p,
+  ul {
+    padding: 0 10px 6px;
+    font-size: 16px;
+  }
+}
+
+.slide-foto {
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+  border-radius: 20px;
+}
+
+.slide-lista {
+  padding-left: 30px;
+  color: rgba(255, 255, 255, 0.65);
+
+  li {
+    margin-bottom: 6px;
+  }
+}
+
+.artista-pontos {
+  display: flex;
+  justify-content: center;
+  gap: 8px;
+
+  &[hidden] {
+    display: none;
+  }
+}
+
+.ponto {
+  width: 10px;
+  height: 10px;
+  padding: 0;
+  border: none;
+  border-radius: 500px;
+  background-color: rgba(255, 255, 255, 0.3);
+  cursor: pointer;
+  transition: 0.15s ease-out;
+
+  &.ativo {
+    width: 24px;
+    background-color: white;
+  }
+}
+
+// Botões nos cantos do ecrã (igual à galeria)
+.artista-fechar,
+.artista-seta {
+  position: absolute;
+  width: 48px;
+  height: 48px;
+  border: none;
+  border-radius: 500px;
+  background-color: rgba(244, 244, 244, 0.16);
+  backdrop-filter: blur(10px) saturate(200%);
+  border-top: 0.75px solid rgba(255, 255, 255, 0.3);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.2);
+  color: white;
+  font-size: 28px;
+  line-height: 1;
+  cursor: pointer;
+  transition: 0.15s ease-out;
+
+  &:hover:not(:disabled) {
+    background-color: rgba(255, 255, 255, 0.28);
+  }
+  &:active:not(:disabled) {
+    opacity: 75%;
+  }
+  &:disabled {
+    opacity: 0.3;
+    cursor: default;
+  }
+  &:focus-visible {
+    outline: 2px solid white;
+    outline-offset: 2px;
+  }
+}
+
+.artista-fechar {
+  top: 20px;
+  right: 20px;
+}
+
+.artista-seta {
+  top: 50%;
+  margin-top: -24px;
+
+  &.anterior {
+    left: 20px;
+  }
+  &.seguinte {
+    right: 20px;
+  }
+}
+
+@media (max-width: 700px) {
+  .artista-modal {
+    padding: 20px 10px 80px;
+  }
+  // No telemóvel as setas ficam por baixo da carta
+  .artista-seta {
+    top: auto;
+    bottom: 20px;
+    margin-top: 0;
+
+    &.anterior {
+      left: calc(50% - 60px);
+    }
+    &.seguinte {
+      right: calc(50% - 60px);
+    }
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .slides-track {
+    transition: none;
+  }
+}

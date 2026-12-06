@@ -1,0 +1,102 @@
+@use "variables" as *;
+@use "glass" as *;
+
+// 2 colunas x 3 linhas = 6 jogos
+.games-container {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: $space-small;
+}
+
+// Cartão de jogo (como o Apple Sports): cabeçalho + duas equipas
+.game {
+  @include liquid-container;
+
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+
+  padding: 18px 22px 22px;
+  border-radius: $radius-game;
+
+  transition: transform $speed-fast $easing;
+
+  &:hover {
+    transform: scale(1.02);
+    cursor: pointer;
+    
+  }
+
+  // cada competição tem a sua cor
+  &.champions {
+    background-image: linear-gradient(135deg, $tint-champions, transparent 70%);
+  }
+
+  &.laliga {
+    background-image: linear-gradient(135deg, $tint-laliga, transparent 70%);
+  }
+
+  .game-header {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 4px;
+  }
+
+  .league-icon {
+    width: 22px;
+    height: 22px;
+  }
+
+  .game-date {
+    flex: 1;
+    font-size: 13px;
+    color: $color-text-muted;
+  }
+
+  .game-state {
+    padding: 3px 12px;
+    border-radius: $radius-pill;
+
+    background-color: $color-hover;
+    font-size: 12px;
+  }
+
+  .game-team {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+  }
+
+  .team-icon {
+    width: 36px;
+    height: 36px;
+  }
+
+  .team-name {
+    flex: 1;
+    font-family: $font-medium;
+    font-size: 18px;
+  }
+
+  .team-goals {
+    font-family: $font-bold;
+    font-size: 32px;
+    line-height: 1;
+    font-variant-numeric: tabular-nums;
+  }
+
+  // quem perde fica mais apagado
+  .lose {
+    .team-name,
+    .team-goals {
+      color: $color-lose;
+    }
+  }
+}
+
+@media (max-width: 800px) {
+  .games-container {
+    grid-template-columns: 1fr;
+  }
+}

@@ -1,0 +1,355 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <title>Bee.</title>
+        <link rel="icon" href="Materials/Icons/BeFearless.jpg" type="image/x-icon">
+        <link rel="stylesheet" href="Style/scss/main/styles.css">
+    </head>
+    <body>
+        <nav>
+            <a class="logo" href="index.html"> Bee.</a>
+            <div class="nav-section">
+                <a class="nav-item" href="index.html">Home</a>
+                <a class="nav-item" href="parties.html">Political Parties</a>
+                <a class="nav-item" href="politicians.html">Politicians</a>
+                <a class="nav-item active" href="music.html">Musicians</a>
+                <a class="nav-item" href="news.html">News</a>
+            </div>
+            <a class="button" href="contact.html">Contact Us</a>
+        </nav>
+
+        <main>
+            <section class="info-container">
+                <h1>Portuguese Musicians</h1>
+                <p>In this page you will find information about various rappers.</p>
+            </section>
+
+            <h1 class="galeria-titulo">Musicians who talk about real life.</h1>
+
+            <!-- ============ CARTÕES DOS ARTISTAS ============
+                 Para adicionar um artista:
+                 1. copia um cartão e muda o data-artista, a foto e o nome
+                 2. copia um <template> mais abaixo e muda o id para "artista-" + o mesmo nome
+                 Cor do cartão: "laliga" (vermelho) ou "champions" (azul) -->
+            <section class="games-container">
+                <!-- Plutonio -->
+                <div class="game laliga artista-card" data-artista="plutonio" role="button" tabindex="0" aria-haspopup="dialog">
+                    <img src="Materials/Images/plutonio.1.webp" alt="Plutonio">
+                    <h1>Plutonio</h1>
+                </div>
+
+                <!-- Piruka -->
+                <div class="game champions artista-card" data-artista="piruka" role="button" tabindex="0" aria-haspopup="dialog">
+                    <img src="Materials/Images/piruka.1.jpg" alt="Piruka">
+                    <h1>Piruka</h1>
+                </div>
+
+                <!-- Zara G -->
+                <div class="game champions artista-card" data-artista="zarag" role="button" tabindex="0" aria-haspopup="dialog">
+                    <img src=".\Materials\Images\zarag.2.jpg" alt="Zara G">
+                    <h1>Zara G</h1>
+                </div>
+
+                <!-- Dillaz -->
+                <div class="game laliga artista-card" data-artista="dillaz" role="button" tabindex="0" aria-haspopup="dialog">
+                    <img src="Materials/Images/dillaz.1.jpg" alt="Dillaz">
+                    <h1>Dillaz</h1>
+                </div>
+
+                <!-- Papillon -->
+                <div class="game laliga artista-card" data-artista="papillon" role="button" tabindex="0" aria-haspopup="dialog">
+                    <img src="Materials/Images/papillon.1.webp" alt="Papillon">
+                    <h1>Papillon</h1>
+                </div>
+
+                <!-- Mota Jr -->
+                <div class="game champions artista-card" data-artista="motajr" role="button" tabindex="0" aria-haspopup="dialog">
+                    <img src="Materials/Images/motajr.1.jpg" alt="Mota Jr">
+                    <h1>Mota Jr</h1>
+                </div>
+
+                <!-- Julinho -->
+                <div class="game champions artista-card" data-artista="julinho" role="button" tabindex="0" aria-haspopup="dialog">
+                    <img src="Materials/Images/julinho.1.webp" alt="Julinho">
+                    <h1>Julinho</h1>
+                </div>
+
+                <!-- Vanzee -->
+                <div class="game laliga artista-card" data-artista="vanzee" role="button" tabindex="0" aria-haspopup="dialog">
+                    <img src="Materials/Images/vanzee.1.webp" alt="Vanzee">
+                    <h1>Vanzee</h1>
+                </div>
+            </section>
+        </main>
+
+        <!-- ============ MENU (modal) - igual para todos os artistas ============ -->
+        <div class="artista-modal" id="artista-modal" role="dialog" aria-modal="true" aria-hidden="true">
+            <button type="button" class="artista-fechar" aria-label="Fechar">&times;</button>
+            <button type="button" class="artista-seta anterior" aria-label="Anterior">&#8249;</button>
+
+            <div class="artista-painel">
+                <div class="artista-janela">
+                    <div class="slides-track"></div>
+                </div>
+                <div class="artista-pontos"></div>
+            </div>
+
+            <button type="button" class="artista-seta seguinte" aria-label="Seguinte">&#8250;</button>
+        </div>
+
+        <!-- ============ INFORMAÇÃO DE CADA ARTISTA ============
+             Cada <div class="slide"> é uma carta (a que se anda com as setas).
+             A foto de cada carta é opcional. -->
+        <!-- Plutonio -->
+        <template id="artista-plutonio">
+            <div class="slide" data-titulo="Plutonio">
+                <img class="slide-foto" src="Materials/Images/plutonio.1.webp" alt="Plutonio">
+                <h3>Sobre</h3>
+                <p>Escreve aqui uma pequena apresentação do artista.</p>
+            </div>
+
+            <div class="slide">
+                <img class="slide-foto" src="Materials/Images/plutonio.2.webp" alt="Plutonio">
+                <h3>Carreira</h3>
+                <p>Início, marcos importantes, colaborações...</p>
+            </div>
+
+            <div class="slide">
+                <img class="slide-foto" src="Materials/Images/vendetta.webp" alt="Plutonio">
+                <h3>Discografia</h3>
+                <ul class="slide-lista">
+                    <li>Histórias da Minha Life 2013</li>
+                    <li>Preto &amp; Vermelho 2016</li>
+                    <li>Sacrifício: Sangue, Lágrimas Suor 2019</li>
+                    <li>Carta de Alforria 2024</li>
+                    <li>VENDETTA: Veni, Vidi, Vici 2026</li>
+                </ul>
+            </div>
+
+            <div class="slide">
+                <h3>Temas e mensagem</h3>
+                <p>Do que fala nas músicas, que realidade retrata.</p>
+            </div>
+        </template>
+
+        <!-- Piruka -->
+        <template id="artista-piruka">
+            <div class="slide" data-titulo="Piruka">
+                <img class="slide-foto" src="Materials/Images/piruka.1.jpg" alt="Piruka">
+                <h3>Sobre</h3>
+                <p>Escreve aqui uma pequena apresentação do artista.</p>
+            </div>
+
+            <div class="slide">
+                <img class="slide-foto" src="Materials/Images/piruka.2.jpg" alt="Piruka">
+                <h3>Carreira</h3>
+                <p>Início, marcos importantes, colaborações...</p>
+            </div>
+
+            <div class="slide">
+                <img class="slide-foto" src="Materials/Images/piruka.3.jpg" alt="Piruka">
+                <h3>Discografia</h3>
+                <ul class="slide-lista">
+                    <li>Álbum 1 (ano)</li>
+                    <li>Álbum 2 (ano)</li>
+                    <li>Álbum 3 (ano)</li>
+                </ul>
+            </div>
+
+            <div class="slide">
+                <h3>Temas e mensagem</h3>
+                <p>Do que fala nas músicas, que realidade retrata.</p>
+            </div>
+        </template>
+
+        <!-- Zara G -->
+        <template id="artista-zarag">
+            <div class="slide" data-titulo="Zara G">
+                <img class="slide-foto" src="Materials/Images/zarag.1.webp" alt="Zara G">
+                <h3>Sobre</h3>
+                <p>Escreve aqui uma pequena apresentação do artista.</p>
+            </div>
+
+            <div class="slide">
+                <img class="slide-foto" src="Materials/Images/zarag.2.jpg" alt="Zara G">
+                <h3>Carreira</h3>
+                <p>Início, marcos importantes, colaborações...</p>
+            </div>
+
+            <div class="slide">
+                <h3>Discografia</h3>
+                <ul class="slide-lista">
+                    <li>Álbum 1 (ano)</li>
+                    <li>Álbum 2 (ano)</li>
+                    <li>Álbum 3 (ano)</li>
+                </ul>
+            </div>
+
+            <div class="slide">
+                <h3>Temas e mensagem</h3>
+                <p>Do que fala nas músicas, que realidade retrata.</p>
+            </div>
+        </template>
+
+        <!-- Dillaz -->
+        <template id="artista-dillaz">
+            <div class="slide" data-titulo="Dillaz">
+                <img class="slide-foto" src="Materials/Images/dillaz.1.jpg" alt="Dillaz">
+                <h3>Sobre</h3>
+                <p>Escreve aqui uma pequena apresentação do artista.</p>
+            </div>
+
+            <div class="slide">
+                <img class="slide-foto" src="Materials/Images/dillaz.2.webp" alt="Dillaz">
+                <h3>Carreira</h3>
+                <p>Início, marcos importantes, colaborações...</p>
+            </div>
+
+            <div class="slide">
+                <h3>Discografia</h3>
+                <ul class="slide-lista">
+                    <li>Álbum 1 (ano)</li>
+                    <li>Álbum 2 (ano)</li>
+                    <li>Álbum 3 (ano)</li>
+                </ul>
+            </div>
+
+            <div class="slide">
+                <h3>Temas e mensagem</h3>
+                <p>Do que fala nas músicas, que realidade retrata.</p>
+            </div>
+        </template>
+
+        <!-- Papillon -->
+        <template id="artista-papillon">
+            <div class="slide" data-titulo="Papillon">
+                <img class="slide-foto" src="Materials/Images/papillon.1.webp" alt="Papillon">
+                <h3>Sobre</h3>
+                <p>Escreve aqui uma pequena apresentação do artista.</p>
+            </div>
+
+            <div class="slide">
+                <img class="slide-foto" src="Materials/Images/papillon.2.webp" alt="Papillon">
+                <h3>Carreira</h3>
+                <p>Início, marcos importantes, colaborações...</p>
+            </div>
+
+            <div class="slide">
+                <h3>Discografia</h3>
+                <ul class="slide-lista">
+                    <li>Álbum 1 (ano)</li>
+                    <li>Álbum 2 (ano)</li>
+                    <li>Álbum 3 (ano)</li>
+                </ul>
+            </div>
+
+            <div class="slide">
+                <h3>Temas e mensagem</h3>
+                <p>Do que fala nas músicas, que realidade retrata.</p>
+            </div>
+        </template>
+
+        <!-- Mota Jr -->
+        <template id="artista-motajr">
+            <div class="slide" data-titulo="Mota Jr">
+                <img class="slide-foto" src="Materials/Images/motajr.1.jpg" alt="Mota Jr">
+                <h3>Sobre</h3>
+                <p>Escreve aqui uma pequena apresentação do artista.</p>
+            </div>
+
+            <div class="slide">
+                <img class="slide-foto" src="Materials/Images/motajr.2.webp" alt="Mota Jr">
+                <h3>Carreira</h3>
+                <p>Início, marcos importantes, colaborações...</p>
+            </div>
+
+            <div class="slide">
+                <h3>Discografia</h3>
+                <ul class="slide-lista">
+                    <li>Álbum 1 (ano)</li>
+                    <li>Álbum 2 (ano)</li>
+                    <li>Álbum 3 (ano)</li>
+                </ul>
+            </div>
+
+            <div class="slide">
+                <h3>Temas e mensagem</h3>
+                <p>Do que fala nas músicas, que realidade retrata.</p>
+            </div>
+        </template>
+
+        <!-- Julinho -->
+        <template id="artista-julinho">
+            <div class="slide" data-titulo="Julinho">
+                <img class="slide-foto" src="Materials/Images/julinho.1.webp" alt="Julinho">
+                <h3>Sobre</h3>
+                <p>Escreve aqui uma pequena apresentação do artista.</p>
+            </div>
+
+            <div class="slide">
+                <img class="slide-foto" src="Materials/Images/julinho.2.webp" alt="Julinho">
+                <h3>Carreira</h3>
+                <p>Início, marcos importantes, colaborações...</p>
+            </div>
+
+            <div class="slide">
+                <h3>Discografia</h3>
+                <ul class="slide-lista">
+                    <li>Álbum 1 (ano)</li>
+                    <li>Álbum 2 (ano)</li>
+                    <li>Álbum 3 (ano)</li>
+                </ul>
+            </div>
+
+            <div class="slide">
+                <h3>Temas e mensagem</h3>
+                <p>Do que fala nas músicas, que realidade retrata.</p>
+            </div>
+        </template>
+
+        <!-- Vanzee -->
+        <template id="artista-vanzee">
+            <div class="slide" data-titulo="Vanzee">
+                <img class="slide-foto" src="Materials/Images/vanzee.1.webp" alt="Vanzee">
+                <h3>Sobre</h3>
+                <p>Escreve aqui uma pequena apresentação do artista.</p>
+            </div>
+
+            <div class="slide">
+                <h3>Carreira</h3>
+                <p>Início, marcos importantes, colaborações...</p>
+            </div>
+
+            <div class="slide">
+                <h3>Discografia</h3>
+                <ul class="slide-lista">
+                    <li>Álbum 1 (ano)</li>
+                    <li>Álbum 2 (ano)</li>
+                    <li>Álbum 3 (ano)</li>
+                </ul>
+            </div>
+
+            <div class="slide">
+                <h3>Temas e mensagem</h3>
+                <p>Do que fala nas músicas, que realidade retrata.</p>
+            </div>
+        </template>
+
+        <footer class="footer">
+            <div class="footer-left">
+                <p class="footer-title">© 2026 Bee.</p>
+                <p>Made By Alves</p>
+            </div>
+
+            <div class="footer-right">
+                <a href="https://www.instagram.com/alves_.08_/?next=" target="_blank" rel="noopener noreferrer">
+                    <img src="Materials/Icons/Instagram.svg" alt="Instagram" class="footer-icon" width="40" height="40">
+                </a>
+            </div>
+        </footer>
+
+        <script src="scripts/artistas.js" defer></script>
+    </body>
+</html>

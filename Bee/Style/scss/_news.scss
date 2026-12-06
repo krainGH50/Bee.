@@ -1,0 +1,51 @@
+@use "variables" as *;
+@use "glass" as *;
+
+.news-container {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: $space-small;
+}
+
+.news {
+  @include liquid-container;
+
+  display: flex;
+  flex-direction: column;
+  gap: $space-small;
+
+  padding: 50px 35px;
+  border-radius: $radius-game;
+
+  transition: transform $speed-fast $easing;
+
+  .news-description {
+    font-size: 14px;
+  }
+
+  &:hover {
+    transform: scale($scale-hover);
+  }
+
+  img {
+    width: 48px;
+    height: 48px;
+  }
+
+  .news-date {
+    font-size: 13px;
+    color: $color-text-muted;
+  }
+
+  h2 {
+    font-family: $font-bold;
+    font-size: 20px;
+    line-height: 1.2;
+  }
+}
+
+@media (max-width: 1000px) {
+  .news-container {
+    grid-template-columns: 1fr;
+  }
+}
